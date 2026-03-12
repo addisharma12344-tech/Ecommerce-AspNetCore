@@ -1,0 +1,150 @@
+﻿@model Ecomm_Project_112.Models.ViewModels.ShoppingCartVM
+@using Microsoft.Extensions.Options
+@inject IOptions<Ecomm_Project_112.Utility.StripeSettings> stripe
+<form method="post">
+    <br />
+    <div class="backgroundWhiteBorder">
+        <div class="container">
+            <div class="card">
+                <div class="card-header bg-dark text-light ml-0 row container">
+                    <div class="col-6">
+                        <i class="fa fa-shopping-cart"></i> &nbsp; Order Summary
+                    </div>
+                    <div class="col-6 text-right text-end">
+                        <a asp-action="Index" class="btn btn-outline-info btn-sm">Back to Cart</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <label class="fw-bold mb-1">Select Previous Address</label>
+                        <select id="addressDropdown" class="form-select">
+                            <option value="">Select Address</option>
+                            @foreach (var item in ViewBag.Addresslist)
+                            {
+                                <option data-name="@item.Name"
+                                        data-mobile="@item.PhoneNumber"
+                                        data-address="@item.StreetAddress"
+                                        data-city="@item.City"
+                                        data-state="@item.State"
+                                        data-pincode="@item.PostalCode">
+                                    @item.StreetAddress - @item.City
+                                </option>
+                            }
+                        </select>
+                    </div>
+                    <div class="container rounded p-2">
+                        <div class="row">
+                            <div class="col-12 col-lg-6 pb-4">
+                                <h4 class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="text-info">PickUp Details:</span>
+                                </h4>
+                                <div class="row my-1">
+                                    <div class="col-3"><label>Name</label></div>
+                                    <div class="col-9"><input type="text" class="form-control" asp-for="OrderHeader.Name" /></div>
+                                </div>
+                                <div class="row my-1">
+                                    <div class="col-3"><label>Phone No</label></div>
+                                    <div class="col-9"><input type="text" class="form-control" asp-for="OrderHeader.PhoneNumber" /></div>
+                                </div>
+                                <div class="row my-1">
+                                    <div class="col-3"><label>Address</label></div>
+                                    <div class="col-9"><input type="text" class="form-control" asp-for="OrderHeader.StreetAddress" /></div>
+                                </div>
+                                <div class="row my-1">
+                                    <div class="col-3"><label>City</label></div>
+                                    <div class="col-9"><input type="text" class="form-control" asp-for="OrderHeader.City" /></div>
+                                </div>
+                                <div class="row my-1">
+                                    <div class="col-3"><label>State</label></div>
+                                    <div class="col-9"><input type="text" class="form-control" asp-for="OrderHeader.State" /></div>
+                                </div>
+                                <div class="row my-1">
+                                    <div class="col-3"><label>Pin Code</label></div>
+                                    <div class="col-9"><input type="text" class="form-control" asp-for="OrderHeader.PostalCode" /></div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-lg-5 offset-lg-1">
+                                <h4 class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="text-info">Order Summary:</span>
+                                </h4>
+                                <ul class="list-group mb-3">
+                                    @{
+                                        double totalBeforeDiscount = 0;
+                                        int totalItems = 0;
+                                    }
+                                    @foreach (var list in Model.ListCart)
+                                    {
+                                        var lineTotal = list.Price * list.Count;
+                                        totalBeforeDiscount += lineTotal;
+                                        totalItems += list.Count;
+
+                                        <li class="list-group-item d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="my-0">@list.Product.Title</h6>
+                                                <small class="text-muted">Quantity: @list.Count</small>
+                                            </div>
+                                            <span class="text-muted">₹ @list.Price</span>
+                                        </li>
+                                    }
+
+                                    @* --- Total calculation Section --- *@
+                                    <li class="list-group-item d-flex justify-content-between bg-light">
+                                        <small class="text-dark fw-bold">Subtotal</small>
+                                        <strong class="text-dark">₹ @totalBeforeDiscount</strong>
+                                    </li>
+
+                                    @if (totalItems >= 5)
+                                    {
+                                        var discount = totalBeforeDiscount * 0.1;
+                                        <li class="list-group-item d-flex justify-content-between bg-light">
+                                            <small class="text-success fw-bold">Bulk Discount (10% Off)</small>
+                                            <strong class="text-success">- ₹ @discount</strong>
+                                        </li>
+                                    }
+
+                                 <li class="list-group-item d-flex justify-content-between bg-info text-white">
+    <span class="fw-bold">Total Payable (INR)</span>
+    <strong class="fw-bold">₹ @Model.OrderHeader.OrderTotal.ToString("0.00")</strong>
+</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="row">
+                        <div class="col-12 col-md-8 pt-2">
+                            <p style="color:maroon; font-size:14px;">Estimate Arrival Date: @DateTime.Now.AddDays(7).ToShortDateString() - @DateTime.Now.AddDays(14).ToShortDateString()</p>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            @{
+                                var orderTotalAmountInCents = Model.OrderHeader.OrderTotal * 100;
+                            }
+                            <script src="https://checkout.stripe.com/checkout.js"
+                                    class="stripe-button"
+                                    data-key="@stripe.Value.PublishableKey"
+                                    data-amount="@orderTotalAmountInCents"
+                                    data-name="Book Shopping Project"
+                                    data-description="Discount Applied for 5+ items"
+                                    data-locale="auto"
+                                    data-label="Place Order"
+                                    data-allow-remeber-me="false"
+                                    data-image="https://stripe.com/img/documentation/checkout/marketplace.png">
+                            </script>
+                            <script>
+                                var el = document.getElementsByClassName('stripe-button-el');
+                                if(el.length > 0) el[0].style.display = "none";
+                            </script>
+                            <button type="submit" value="Place Order" class="btn btn-success form-control">Place Order (₹@Model.OrderHeader.OrderTotal)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <script src="~/js/address.js"></script>
+}

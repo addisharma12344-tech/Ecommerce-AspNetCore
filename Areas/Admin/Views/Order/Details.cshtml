@@ -1,0 +1,47 @@
+﻿@using Ecomm_Project_112.Models
+@model OrderHeader
+
+@{
+    ViewData["Title"] = $"Order #{Model.Id} Details";
+}
+
+<a asp-action="List" class="btn btn-secondary mb-3">← Back to Order List</a>
+
+<h2>Order #@Model.Id Details</h2>
+
+<div class="card p-4 mb-4">
+    <h4>Customer & Shipping Info</h4>
+    <p>Name: <b>@Model.Name</b></p>
+    <p>Email: @Model.ApplicationUser.Email</p>
+    <p>Address: @Model.StreetAddress, @Model.City, @Model.State @Model.PostalCode</p>
+    <p>Phone: @Model.PhoneNumber</p>
+</div>
+
+<hr />
+
+<h3>Items Ordered</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Book Image</th>
+            <th>Product Name</th>
+            <th>Quantity</th>
+            <th>Unit Price</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.OrderDetails)
+        {
+            <tr>
+                <td>
+                    <img src="@item.Product.ImageUrl" style="width: 105px; height: 105px; object-fit: cover;" alt="@item.Product.Title Image" />
+                </td>
+                <td>@item.Product.Title </td>
+                <td>@item.Count</td>
+                <td>@item.Price.ToString("C")</td>
+                <td>@((item.Count * item.Price).ToString("C"))</td>
+            </tr>
+        }
+    </tbody>
+</table>

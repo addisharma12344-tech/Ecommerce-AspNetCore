@@ -1,0 +1,40 @@
+﻿@using Ecomm_Project_112.Models
+@model IEnumerable<OrderHeader>
+
+@{
+    ViewData["Title"] = "All Orders (Admin View)";
+}
+
+<h2>📋 All  Orders</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Date</th>
+            <th>Customer Name</th>
+            <th>Shipping Address</th>
+            <th>Total ($)</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var header in Model)
+        {
+            <tr>
+                <td>@header.Id</td>
+                <td>@header.OrderDate.ToShortDateString()</td>
+
+                <td>@header.Name</td>
+                <td>@header.StreetAddress, @header.City</td>
+
+                <td>@header.OrderTotal.ToString("C")</td>
+                <td><span class="badge bg-info">@header.OrderStatus</span></td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@header.Id" class="btn btn-sm btn-info">View Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

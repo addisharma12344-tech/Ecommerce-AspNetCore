@@ -1,0 +1,49 @@
+﻿@model IEnumerable<Ecomm_Project_112.Models.OrderHeader>
+
+@{
+    ViewData["Title"] = "My Order History";
+}
+<h2>Order History</h2>
+@if (Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Order #</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var header in Model)
+            {
+                <tr>
+                    <td>@header.Id</td>
+                    <td>@header.OrderDate.ToShortDateString()</td>
+                    <td>@header.OrderTotal.ToString("C")</td>
+                    <td><span class="badge bg-info">@header.OrderStatus</span></td>
+                    <td>
+                        <a asp-action="Details" asp-route-orderId="@header.Id" class="btn btn-sm btn-primary">
+                            View Details
+                        </a>
+                        <a asp-action="ReOrder"
+                           asp-controller="Cart"
+                           asp-area="Customer"
+                           asp-route-orderId="@header.Id"
+                           class="btn btn-sm btn-warning mx-2">
+                            Reorder
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-warning">
+        You haven't placed any orders yet.
+    </div>
+}

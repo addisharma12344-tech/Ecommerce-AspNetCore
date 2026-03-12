@@ -1,0 +1,211 @@
+﻿@model IEnumerable<Ecomm_Project_112.Models.Product>
+
+@{
+    var minSold = Model.Min(p => p.SoldCount);
+}
+
+<h1 class="text-black text-center">Products</h1>
+
+<form asp-action="Index" class="mb-4">
+    <div class="row">
+        <div class="col-10">
+            <input type="text" name="searchTerm" class="form-control"
+                   placeholder="Search by Title, Author, or ISBN..." />
+        </div>
+        <div class="col-2">
+            <button type="submit" class="btn btn-primary w-100">
+                Search
+            </button>
+        </div>
+    </div>
+</form>
+
+<div class="row">
+    @foreach (var product in Model)
+    {
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card p-2 shadow-sm">
+
+                <img src="@product.ImageUrl"
+                     style="height:250px; object-fit:cover;"
+                     class="card-img-top rounded" />
+
+                <div class="mt-2">
+                    <h5>@product.Title</h5>
+                    <p class="text-primary">by @product.Author</p>
+
+                    <p>
+                        List Price:
+                        <strike>$@product.ListPrice.ToString("0.00")</strike>
+                    </p>
+
+                    <p class="text-danger">
+                        As low as:
+                        <b>$@product.Price100.ToString("0.00")</b>
+                    </p>
+
+                    <p class="text-success">
+                        Sold Count: @product.SoldCount
+                    </p>
+
+                    @if (product.SoldCount == minSold)
+                    {
+                        <span class="badge bg-danger"> 10% OFF</span>
+                    }
+                </div>
+
+                <a asp-action="Details"
+                   asp-route-id="@product.Id"
+                   class="btn btn-primary mt-2">
+                    Details
+                </a>
+
+            </div>
+        </div>
+    }
+</div>
+
+
+
+
+
+
+
+
+@* @model IEnumerable<Ecomm_Project_112.Models.Product>
+
+<h1 class="text-black text-center">Products</h1> 
+
+
+<form asp-action="Index"  class="mb-4">
+        <div class="col-11">
+        <div class="row">
+            <!-- Dropdown -->
+           <div class="col-4">
+                <select id="filterBy" name="filterBy" class="form-control d-inline-block mx-2" onchange="updatePlaceholder()">
+                    <option value="title">Title</option>
+                    <option value="author">Author</option>
+                    <option value="isbn">ISBN</option>
+                </select>
+           </div>
+            <div class="col-6">
+                <input type="text" name="SearchTerm" class="form-control" placeholder="Search by Title, Author, or ISBN..." />
+
+            </div>
+            <div class="col-2">
+                <button type="submit" class="btn btn-primary w-100 form-control">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+        </div>
+       
+    </div>
+</form>
+   
+
+<div class="row">
+  
+
+    @foreach(var product in Model)
+    {
+        <div class="col-lg-3 col-md-6">
+        <div class="row ">
+            <div class="col-12  p-1" style="border:1px solid #008cba; border-radius: 5px;">
+                <div class="card " style="border:0px;">
+                        <img src="@product.ImageUrl" style="height:275px;width:275px;" class="card-img-top rounded" />
+                    <div class="pl-1">
+                        <p class="card-title h5"><b style="color:#2c3e50">@product.Title</b></p>
+                        <p class="card-title text-primary">by <b>@product.Author</b></p>
+                    </div>
+                    <div style="padding-left:5px;">
+                        <p>List Price: <strike><b class="">$@product.ListPrice.ToString("0.00")</b></strike></p>
+                    </div>
+                    <div style="padding-left:5px;">
+                        <p style="color:maroon">As low as: <b class="">$@product.Price100.ToString("0.00")</b></p>
+                    </div>
+                        <div style="padding-left:5px;">
+                            <p style="color:green"><b>Sold Count: @product.SoldCount</b></p>
+                        </div>
+                </div>
+                <div>
+                    <a asp-action="Details" class="btn btn-primary form-control" asp-route-id="@product.Id">Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+   }
+</div> *@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@* @{
+    ViewData["Title"] = "Home";
+}
+
+<h2 class="text-center mb-4">Products</h2>
+
+<div class="container">
+    <div class="row">
+        @foreach (var product in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center shadow-sm border-0">
+                    <div class="card-header bg-primary text-white">
+                        @product.Title
+                    </div>
+
+                    <div class="card-body">
+                        <img src="@product.ImageUrl" 
+                             alt="@product.Title" 
+                             class="img-fluid mb-3 rounded" 
+                             style="height:200px; object-fit:contain;" />
+                        <h5 class="card-title">@product.Title</h5>
+                        <p class="card-text ">@product.Description</p>
+                        <p class="card-text"><strong>Author:</strong> @product.Author</p>
+                        <p class="card-text text-success mb-1">
+                            <strong>Price:</strong> ₹@product.Price
+                        </p>
+                        <p class="card-text text-danger">
+                            <strong>Low Price:</strong> ₹@product.Price100
+                        </p>
+
+                        <a href="/Product/Details/@product.Id" class="btn btn-outline-primary mt-2">
+                            View Details
+                        </a>
+                    </div>
+
+                    <div class="card-footer text-muted">
+                        Added recently
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+ *@

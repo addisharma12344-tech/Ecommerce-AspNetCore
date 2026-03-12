@@ -1,0 +1,115 @@
+﻿@using Ecomm_Project_112.Models.ViewModels
+@model DashboardVM
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- LEFT SIDE -->
+        <div class="col-md-4">
+
+            <!-- Month Wise -->
+            <div class="card mb-3 shadow">
+                <div class="card-header bg-primary text-white">
+                    Month Wise Orders
+                </div>
+                <div class="card-body">
+                    @if (Model?.MonthWise != null && Model.MonthWise.Any())
+                    {
+                        foreach (var item in Model.MonthWise)
+                        {
+                            <p>
+                                @System.Globalization.CultureInfo.CurrentCulture
+                                .DateTimeFormat.GetMonthName(item.Month)
+                                @item.Year -
+                                <b>@item.TotalOrders</b>
+                            </p>
+                        }
+                    }
+                    else
+                    {
+                        <p>No Data Found</p>
+                    }
+                </div>
+            </div>
+
+            <!-- Customer Wise -->
+            <div class="card mb-3 shadow">
+                <div class="card-header bg-success text-white">
+                    Customer Wise
+                </div>
+                <div class="card-body">
+                    @if (Model?.CustomerWise != null && Model.CustomerWise.Any())
+                    {
+                        foreach (var item in Model.CustomerWise)
+                        {
+                            <p>@item.CustomerName - <b>@item.TotalOrders</b></p>
+                        }
+                    }
+                    else
+                    {
+                        <p>No Data Found</p>
+                    }
+                </div>
+            </div>
+
+            <!-- Location Wise -->
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    Location Wise
+                </div>
+                <div class="card-body">
+                    @if (Model?.LocationWise != null && Model.LocationWise.Any())
+                    {
+                        foreach (var item in Model.LocationWise)
+                        {
+                            <p>@item.State - <b>@item.TotalOrders</b></p>
+                        }
+                    }
+                    else
+                    {
+                        <p>No Data Found</p>
+                    }
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-dark text-white">
+                    Product Wise Total Count
+                </div>
+                <div class="card-body">
+
+                    @if (Model?.ProductWise != null && Model.ProductWise.Any())
+                    {
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>Total Count</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.ProductWise)
+                                {
+                                    <tr>
+                                        <td>@item.ProductName</td>
+                                        <td>@item.TotalCount</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <p>No Data Found</p>
+                    }
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

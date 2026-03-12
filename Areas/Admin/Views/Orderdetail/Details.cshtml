@@ -1,0 +1,46 @@
+﻿@model Ecomm_Project_112.Models.OrderHeader
+
+@{
+    ViewData["Title"] = "Order Details - #" + Model.Id;
+}
+
+<h2>Order Details (#@Model.Id)</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <h4>Order Summary</h4>
+        <p><strong>Date:</strong> @Model.OrderDate.ToShortDateString()</p>
+        <p><strong>Status:</strong> <span class="badge bg-info">@Model.OrderStatus</span></p>
+        <p><strong>Total:</strong> @Model.OrderTotal.ToString("C")</p>
+        <p><strong>Name:</strong> @Model.Name</p>
+    </div>
+</div>
+
+<h3 class="mt-4">Items in Order</h3>
+@if (Model.OrderDetails != null && Model.OrderDetails.Any())
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var detail in Model.OrderDetails)
+            {
+                <tr>
+                    <td>@detail.Product.Title</td>
+                    <td>@detail.Count</td>
+                    <td>@detail.Price.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No items found for this order.</p>
+}

@@ -1,0 +1,18 @@
+﻿<div class="container mt-5">
+    <h2>Two-Factor Authentication</h2>
+    <p>Humne aapke registered mobile par ek OTP bheja hai.</p>
+
+    <form method="post" action="VerifyOtp">
+        <div class="form-group">
+            <label>Enter OTP:</label>
+            <input type="text" name="enteredOtp" class="form-control" placeholder="" required />
+        </div>
+        <br />
+        <button type="submit" class="btn btn-primary">Verify & Login</button>
+    </form>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger mt-3">@ViewBag.Error</div>
+    }
+</div>
